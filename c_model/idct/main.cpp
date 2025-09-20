@@ -10,6 +10,7 @@
 #include "jpeg_idct.h"
 #include "jpeg_idct_ifast.h"
 #include "jpeg_idct_aan.h"  // Added aan IDCT header
+#include "jpeg_idct_llm.h"  // Added llm IDCT header
 #include "jpeg_bit_buffer.h"
 #include "jpeg_mcu_block.h"
 
@@ -19,10 +20,12 @@ static jpeg_dht        m_dht;
 // Select IDCT implementation based on Makefile defines
 #if defined(IDCT_IFAST)
 static jpeg_idct_ifast m_idct;
-#elif defined(IDCT_ANN)
-static jpeg_idct_ann m_idct;
+#elif defined(IDCT_AAN)
+static idct_aan m_idct;
+#elif defined(IDCT_LLM)
+static jpeg_idct_llm m_idct;
 #else
-static jpeg_idct       m_idct;  // Default fallback (if neither is defined)
+static jpeg_idct       m_idct;  // Default fallback (if none is defined)
 #endif
 
 static jpeg_bit_buffer m_bit_buffer;

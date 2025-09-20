@@ -21,6 +21,9 @@ endif
 ifeq ($(IDCT),AAN)
 CFLAGS    += -DIDCT_AAN=1
 endif
+ifeq ($(IDCT),LLM)
+CFLAGS    += -DIDCT_LLM=1
+endif
 
 LDFLAGS    = 
 LIBS       = 

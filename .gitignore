@@ -1,3 +1,5 @@
 *.bmp
 *.log
 simulation/build/
+build/
+
